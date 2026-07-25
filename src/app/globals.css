@@ -35,6 +35,34 @@
   }
 }
 
+/*
+  Hero backdrop motifs. Each element drifts on its own delay/duration (set
+  inline from config) with the amplitude coming from --hero-drift, so the
+  layer never falls into a visible rhythm.
+*/
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--hero-drift, 10px) * -1), 0) rotate(3deg);
+  }
+}
+
+.hero-float {
+  animation-name: hero-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
